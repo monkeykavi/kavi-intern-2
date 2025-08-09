@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <title>Anime Cards Showcase</title>
+
+  <style>
+
+    body { font-family: Arial, sans-serif; background: #222; color: #eee; }
+
+    .container { max-width: 900px; margin: 40px auto; }
+
+    h1 { text-align: center; }
+
+    .anime-list, .character-list { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin: 24px 0; }
+
+    .card, .character-card {
+
+      background: #333;
+
+      border-radius: 8px;
+
+      padding: 20px;
+
+      width: 220px;
+
+      box-shadow: 0 2px 6px #111;
+
+      transition: box-shadow .2s;
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+
+    }
+
+    .card:hover, .character-card:hover { box-shadow: 0 4px 16px #000; }
+
+    button { margin-top: 16px; background: #419be0; color: #fff; border: none; padding: 10px 20px; border-radius: 400px; cursor: pointer;}
+
+    button:hover { background: #2b6c97; }
+
+    .summary, .character-story { margin: 16px 0; }
+
+    .go-back { background: #686868; }
+
+    .anime-title { font-size: 1.2em; margin-bottom: 8px; text-align: center;}
+
+    .character-title { font-weight: bold; text-align: center;}
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>10 Great Anime You Must Watch</h1>
+
+    <div id="content"></div>
+
+  </div>
+
+<script>
+
+const animeList = [
+
+  {
+
+    title: "Attack on Titan",
+
+    summary: "Humans fight for survival against man-eating Giants called Titans. As secrets unravel, alliances shift and the stakes become higher than ever.",
+
+    characters: [
+
+      { title: "Anime Character 1: Eren Yeager", story: "Driven by vengeance after witnessing tragedy, Eren vows to rid the world of Titans, but discovers a greater destiny and heavy burdens." },
+
+      { title: "Anime Character 2: Mikasa Ackerman", story: "A fiercely loyal warrior, Mikasa protects Eren with unmatched skill and devotion after losing her family." },
+
+      { title: "Anime Character 3: Armin Arlert", story: "Despite his lack of strength, Armin’s brilliance and compassion help his friends survive and outwit enemies." },
+
+      { title: "Anime Character 4: Levi Ackerman", story: "Elite soldier, famous for his lethal combat skills and stoic demeanor, Levi fights to protect humanity." },
+
+      { title: "Anime Character 5: Historia Reiss", story: "Once a lost princess, Historia embraces her identity and rises to lead her people through chaos." },
+
+      { title: "Anime Character 6: Erwin Smith", story: "Charismatic commander who leads brave charges, Erwin is always willing to sacrifice for the greater good." },
+
+      { title: "Anime Character 7: Jean Kirstein", story: "Pragmatic and often blunt, Jean grows into a reliable and brave leader on the battlefield." },
+
+      { title: "Anime Character 8: Sasha Blouse", story: "Known for her love of food, Sasha proves herself as a skilled hunter and loyal friend." },
+
+      { title: "Anime Character 9: Connie Springer", story: "Amicable and relatable, Connie faces personal losses and fights valiantly for his friends." },
+
+      { title: "Anime Character 10: Reiner Braun", story: "Harboring a major secret, Reiner grapples with conflicting loyalties and a heavy conscience." }
+
+    ]
+
+  },
+
+  {
+
+    title: "Naruto",
+
+    summary: "Naruto Uzumaki strives to become Hokage and gain the village's respect, overcoming loneliness and obstacles with friendship and determination.",
+
+    characters: [
+
+      { title: "Anime Character 1: Naruto Uzumaki", story: "Energetic, cheerful ninja ostracized for hosting the Nine-Tails, Naruto vows to be the best and protect everyone." },
+
+      { title: "Anime Character 2: Sasuke Uchiha", story: "Haunted by his clan’s massacre, Sasuke seeks revenge and recognition as he walks both light and dark paths." },
+
+      { title: "Anime Character 3: Sakura Haruno", story: "Starting as a timid genin, Sakura becomes a skilled medic-nin and fierce fighter supporting her friends." },
+
+      { title: "Anime Character 4: Kakashi Hatake", story: "A mysterious mentor, Kakashi guides Naruto’s team with wisdom and secret pain from his own past." },
+
+      { title: "Anime Character 5: Hinata Hyuga", story: "Despite her shy nature, Hinata’s quiet strength and love for Naruto help her break free from insecurity." },
+
+      { title: "Anime Character 6: Shikamaru Nara", story: "A tactical genius, Shikamaru prefers laziness but proves invaluable in protecting comrades with his wits." },
+
+      { title: "Anime Character 7: Rock Lee", story: "Unable to use ninjutsu, Lee overcomes limitations through dedication and taijutsu mastery." },
+
+      { title: "Anime Character 8: Gaara", story: "Once a feared monster, Gaara learns the value of friendship and becomes a symbol of peace." },
+
+      { title: "Anime Character 9: Tsunade", story: "Legendary healer and leader, Tsunade leads the village with strength despite personal losses." },
+
+      { title: "Anime Character 10: Itachi Uchiha", story: "A tragic prodigy who sacrifices everything to protect the hidden leaf from the shadows." }
+
+    ]
+
+  },
+
+  {
+
+    title: "Fullmetal Alchemist: Brotherhood",
+
+    summary: "Brothers Edward and Alphonse Elric use forbidden alchemy to bring back their mother, paying a terrible price, and set off on a quest to restore what was lost.",
+
+    characters: [
+
+      { title: "Anime Character 1: Edward Elric", story: "The celebrated Fullmetal Alchemist, relentless in his quest to restore his brother’s body." },
+
+      { title: "Anime Character 2: Alphonse Elric", story: "Gentle yet strong, Alphonse’s soul is bound to a suit of armor after a failed alchemic ritual." },
+
+      { title: "Anime Character 3: Winry Rockbell", story: "Edward’s childhood friend, trusted mechanic, and moral anchor throughout their journey." },
+
+      { title: "Anime Character 4: Roy Mustang", story: "The ‘Flame Alchemist,’ Mustang is ambitious and aims to become leader to change a corrupt system." },
+
+      { title: "Anime Character 5: Riza Hawkeye", story: "A sharpshooter and loyal aide to Mustang, she keeps him grounded and focused." },
+
+      { title: "Anime Character 6: Maes Hughes", story: "Affectionate father and devoted friend, his optimism hides a sharp investigative mind." },
+
+      { title: "Anime Character 7: Ling Yao", story: "Charming and cunning, Ling seeks immortality to save his people." },
+
+      { title: "Anime Character 8: Scar", story: "A vengeful warrior whose tragic loss fuels his quest for justice." },
+
+      { title: "Anime Character 9: Olivier Armstrong", story: "A stern and strategic general leading with strength and intellect." },
+
+      { title: "Anime Character 10: Alex Louis Armstrong", story: "Powerful and kindhearted, he uses both brawn and compassion in the line of duty." }
+
+    ]
+
+  },
+
+  {
+
+    title: "Death Note",
+
+    summary: "A high schooler gains the power to kill by writing names in the Death Note and sparks a deadly battle of wits with the enigmatic detective L.",
+
+    characters: [
+
+      { title: "Anime Character 1: Light Yagami", story: "A genius student who becomes the vigilante 'Kira' and faces moral decline." },
+
+      { title: "Anime Character 2: L", story: "Reclusive and brilliant, L matches wits with Kira in a tense battle." },
+
+      { title: "Anime Character 3: Misa Amane", story: "A devoted fan, Misa becomes a second Kira to support Light and avenge her family." },
+
+      { title: "Anime Character 4: Ryuk", story: "The shinigami who drops the Death Note, sparking chain reactions for amusement." },
+
+      { title: "Anime Character 5: Near", story: "A prodigy and successor to L, Near brings unique detective skills to the chase." },
+
+      { title: "Anime Character 6: Mello", story: "Ruthless and passionate, Mello’s impulsive tactics set him apart." },
+
+      { title: "Anime Character 7: Soichiro Yagami", story: "The honest and driven police chief strives to stop Kira, unaware of the truth." },
+
+      { title: "Anime Character 8: Rem", story: "Shinigami loyal to Misa, Rem gets entangled in the world of humans." },
+
+      { title: "Anime Character 9: Teru Mikami", story: "A devout support of Kira, Mikami executes judgment with fanatical precision." },
+
+      { title: "Anime Character 10: Touta Matsuda", story: "Energetic and earnest, Matsuda puts himself at risk to pursue justice." }
+
+    ]
+
+  },
+
+  {
+
+    title: "My Hero Academia",
+
+    summary: "In a world where most people have superpowers called Quirks, Izuku Midoriya trains to become a top hero despite being born powerless.",
+
+    characters: [
+
+      { title: "Anime Character 1: Izuku Midoriya", story: "Quirkless but determined, he earns the power to become the world’s greatest hero." },
+
+      { title: "Anime Character 2: All Might", story: "Symbol of peace, the legendary hero passes his power to Midoriya." },
+
+      { title: "Anime Character 3: Katsuki Bakugo", story: "Explosive and fierce, Bakugo pushes himself and Midoriya with intense rivalry." },
+
+      { title: "Anime Character 4: Shoto Todoroki", story: "Master of ice and fire, Todoroki struggles with family legacy and acceptance." },
+
+      { title: "Anime Character 5: Ochaco Uraraka", story: "Energetic and hopeful, her gravity-defying quirk helps her aim to support her family." },
+
+      { title: "Anime Character 6: Tenya Iida", story: "Upright and earnest, Iida is motivated by family honor and justice." },
+
+      { title: "Anime Character 7: Eijiro Kirishima", story: "Hardening quirk user, Kirishima values chivalry and friendship." },
+
+      { title: "Anime Character 8: Tsuyu Asui", story: "Analytical and reliable, Tsuyu supports her team with cool logic." },
+
+      { title: "Anime Character 9: Momo Yaoyorozu", story: "Talented and strategic, Momo quickly devises plans using her creation quirk." },
+
+      { title: "Anime Character 10: Endeavor", story: "Fiery and intense, Endeavor seeks redemption as the new top hero." }
+
+    ]
+
+  },
+
+  {
+
+    title: "Demon Slayer",
+
+    summary: "Tanjiro sets out to save his sister and avenge his family after they are slaughtered by demons, becoming a fierce demon slayer.",
+
+    characters: [
+
+      { title: "Anime Character 1: Tanjiro Kamado", story: "Empathetic and determined, Tanjiro becomes a Demon Slayer to cure his sister." },
+
+      { title: "Anime Character 2: Nezuko Kamado", story: "Transformed into a demon, Nezuko retains her humanity thanks to her brother’s love." },
+
+      { title: "Anime Character 3: Zenitsu Agatsuma", story: "Cowardly but potent, Zenitsu’s lightning attacks shine in desperate moments." },
+
+      { title: "Anime Character 4: Inosuke Hashibira", story: "Raised by boars, Inosuke charges into battle with wild strength and pride." },
+
+      { title: "Anime Character 5: Kanao Tsuyuri", story: "A reserved but deadly fighter, Kanao’s story is about free will and healing." },
+
+      { title: "Anime Character 6: Giyu Tomioka", story: "Stoic Water Hashira who guides Tanjiro early in his quest." },
+
+      { title: "Anime Character 7: Shinobu Kocho", story: "The Insect Hashira uses intelligence and poison to defeat demons." },
+
+      { title: "Anime Character 8: Kyojuro Rengoku", story: "The Flame Hashira's burning passion inspires all who follow him." },
+
+      { title: "Anime Character 9: Muzan Kibutsuji", story: "The series’ primary antagonist, Muzan is the original demon and master manipulator." },
+
+      { title: "Anime Character 10: Tengen Uzui", story: "The flamboyant Sound Hashira, famous for his strength and style." }
+
+    ]
+
+  },
+
+  {
+
+    title: "One Piece",
+
+    summary: "Monkey D. Luffy sails with his friends to find the ultimate treasure, One Piece, on an epic adventure full of laughs, tears, and battles.",
+
+    characters: [
+
+      { title: "Anime Character 1: Monkey D. Luffy", story: "Rubber-bodied pirate aiming to become the King of the Pirates." },
+
+      { title: "Anime Character 2: Roronoa Zoro", story: "Swordsmanship prodigy, loyal to Luffy and dreams of being the world’s best." },
+
+      { title: "Anime Character 3: Nami", story: "Navigator and thief, Nami’s cartography and leadership shape the crew’s journey." },
+
+      { title: "Anime Character 4: Usopp", story: "Inventive and brave despite his cowardice, Usopp dreams big." },
+
+      { title: "Anime Character 5: Sanji", story: "Chef and fighter, Sanji’s code is to never let anyone starve." },
+
+      { title: "Anime Character 6: Tony Tony Chopper", story: "Doctor and reindeer who ate the Human-Human Fruit." },
+
+      { title: "Anime Character 7: Nico Robin", story: "Scholar seeking the world’s true history, she blooms on the Straw Hat crew." },
+
+      { title: "Anime Character 8: Franky", story: "Cyborg shipwright who builds and protects the Thousand Sunny." },
+
+      { title: "Anime Character 9: Brook", story: "Living skeleton, musician, and swordsman; his humor lifts spirits." },
+
+      { title: "Anime Character 10: Jinbe", story: "Noble fish-man and former warlord, he’s devoted to Luffy’s cause." }
+
+    ]
+
+  },
+
+  {
+
+    title: "Steins;Gate",
+
+    summary: "A group of friends accidentally create a time machine, setting off events that threaten the fabric of reality—and their friendships.",
+
+    characters: [
+
+      { title: "Anime Character 1: Rintarou Okabe", story: "Mad scientist persona masks a caring, burdened heart." },
+
+      { title: "Anime Character 2: Kurisu Makise", story: "Brilliant neuroscientist whose logic and compassion guide the team." },
+
+      { title: "Anime Character 3: Mayuri Shiina", story: "Sweet and innocent, Mayuri is the group’s emotional anchor." },
+
+      { title: "Anime Character 4: Itaru Hashida", story: "Super-hacker loyal to his friends, handles the group’s tech needs." },
+
+      { title: "Anime Character 5: Moeka Kiryu", story: "Secretive and anxious, her story entwines fate and regret." },
+
+      { title: "Anime Character 6: Luka Urushibara", story: "Gentle and kind, Luka is supportive in every worldline." },
+
+      { title: "Anime Character 7: Faris NyanNyan", story: "Enthusiastic and playful maid, Faris has hidden depths beneath her persona." },
+
+      { title: "Anime Character 8: Suzuha Amane", story: "Strong-willed time traveler with vital knowledge and fierce will." },
+
+      { title: "Anime Character 9: Yugo Tennouji", story: "Stern landlord whose past is interwoven with the time machine’s fate." },
+
+      { title: "Anime Character 10: Nae Tennouji", story: "Innocent child drawn into time’s dangerous web." }
+
+    ]
+
+  },
+
+  {
+
+    title: "Spy x Family",
+
+    summary: "A spy, an assassin, and a telepath form a fake family for a covert operation, but genuine bonds grow between their unpredictable antics.",
+
+    characters: [
+
+      { title: "Anime Character 1: Loid Forger", story: "Master spy codenamed Twilight, Loid strives to balance mission and newfound family." },
+
+      { title: "Anime Character 2: Yor Forger", story: "Deadly assassin hiding behind the mask of a loving wife and mother." },
+
+      { title: "Anime Character 3: Anya Forger", story: "Telepathic child whose innocence and charm help hold the family together." },
+
+      { title: "Anime Character 4: Bond Forger", story: "A large, psychic dog joining the Forgers on their wild ride." },
+
+      { title: "Anime Character 5: Franky Franklin", story: "Resourceful informant supporting Loid with gadgets and advice." },
+
+      { title: "Anime Character 6: Damian Desmond", story: "Proud school rival whose life tangles with Anya’s schemes." },
+
+      { title: "Anime Character 7: Becky Blackbell", story: "Anya’s supportive and spirited best friend at school." },
+
+      { title: "Anime Character 8: Fiona Frost", story: "Ambitious spy who secretly pines for Loid." },
+
+      { title: "Anime Character 9: Henry Henderson", story: "Upright and elegant teacher at Eden Academy." },
+
+      { title: "Anime Character 10: Yuri Briar", story: "Yor’s intense brother, unwavering in duty and sisterly love." }
+
+    ]
+
+  },
+
+  {
+
+    title: "Jujutsu Kaisen",
+
+    summary: "A high schooler joins a secret school to fight supernatural curses, discovering hidden powers and dark secrets.",
+
+    characters: [
+
+      { title: "Anime Character 1: Yuji Itadori", story: "Athletic and selfless, Yuji swallows a cursed object and fights evil spirits." },
+
+      { title: "Anime Character 2: Megumi Fushiguro", story: "Stoic and determined sorcerer, Megumi conjures shadowy beasts." },
+
+      { title: "Anime Character 3: Nobara Kugisaki", story: "Brash and bold, Nobara uses her hammer and nails to defeat monsters." },
+
+      { title: "Anime Character 4: Satoru Gojo", story: "Charismatic teacher, considered invincible with his limitless powers." },
+
+      { title: "Anime Character 5: Sukuna", story: "Vicious and cunning, Sukuna’s presence threatens both friend and foe." },
+
+      { title: "Anime Character 6: Maki Zenin", story: "Denied family legacy, Maki proves strength through sheer skill." },
+
+      { title: "Anime Character 7: Toge Inumaki", story: "Uses cursed speech to fight enemies, careful with his words." },
+
+      { title: "Anime Character 8: Panda", story: "Gentle giant with mysterious origins and fighting skill." },
+
+      { title: "Anime Character 9: Kento Nanami", story: "Exasperated salaryman turned curse-fighter, prized for logic and power." },
+
+      { title: "Anime Character 10: Mai Zenin", story: "Cynical and complicated, Mai confronts her own weaknesses." }
+
+    ]
+
+  }
+
+];
+
+ 
+
+// INITIAL DISPLAY
+
+function renderAnimeCards() {
+
+  const animeCards = animeList.map((anime, ai) => `
+
+    <div class="card">
+
+      <div class="anime-title">${anime.title}</div>
+
+      <button onclick="showAnime(${ai})">View Anime</button>
+
+    </div>
+
+  `).join('');
+
+  document.getElementById('content').innerHTML = `<div class="anime-list">${animeCards}</div>`;
+
+}
+
+ 
+
+function showAnime(animeIndex) {
+
+  const anime = animeList[animeIndex];
+
+  const charCards = anime.characters.map((char, ci) => `
+
+    <div class="character-card">
+
+      <div class="character-title">${char.title}</div>
+
+      <button onclick="showCharStory(${animeIndex},${ci})">Show Character Story</button>
+
+      <div class="character-story" id="char-story-${animeIndex}-${ci}" style="display:none;"></div>
+
+    </div>
+
+  `).join('');
+
+  document.getElementById('content').innerHTML = `
+
+    <button class="go-back" onclick="renderAnimeCards()">⟵ Back to Anime List</button>
+
+    <h2>${anime.title}</h2>
+
+    <div class="summary">${anime.summary}</div>
+
+    <h3>Anime Characters</h3>
+
+    <div class="character-list">${charCards}</div>
+
+  `;
+
+}
+
+ 
+
+function showCharStory(animeIdx, charIdx) {
+
+  const char = animeList[animeIdx].characters[charIdx];
+
+  document.getElementById(`char-story-${animeIdx}-${charIdx}`).style.display = "block";
+
+  document.getElementById(`char-story-${animeIdx}-${charIdx}`).textContent = char.story;
+
+}
+
+ 
+
+window.onload = renderAnimeCards;
+
+</script>
+
+</body>
+
+</html>
